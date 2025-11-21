@@ -1,0 +1,48 @@
+{
+  "capacity": {"CPU": 4, "RAM": 16},
+  "targets": ["F"],
+  "nodes": [
+    {
+      "id": "A",
+      "deps": [],
+      "action": {"type": "py", "code": "import time; time.sleep(12); result='A done'"},
+      "outputs": ["build/A.out"],
+      "resources": {"CPU": 2, "RAM": 7}
+    },
+    {
+      "id": "B",
+      "deps": [],
+      "action": {"type": "py", "code": "import time; time.sleep(12); result='B done'"},
+      "outputs": ["build/B.out"],
+      "resources": {"CPU": 2, "RAM": 5}
+    },
+    {
+      "id": "C",
+      "deps": ["A"],
+      "action": {"type": "py", "code": "import time; time.sleep(1); result='C done'"},
+      "outputs": ["build/C.out"],
+      "resources": {"CPU": 2, "RAM": 4}
+    },
+    {
+      "id": "D",
+      "deps": ["A", "B"],
+      "action": {"type": "py", "code": "import time; time.sleep(1); result='D done'"},
+      "outputs": ["build/D.out"],
+      "resources": {"CPU": 1, "RAM": 3}
+    },
+    {
+      "id": "E",
+      "deps": ["B"],
+      "action": {"type": "py", "code": "import time; time.sleep(1); result='E done'"},
+      "outputs": ["build/E.out"],
+      "resources": {"CPU": 1, "RAM": 2}
+    },
+    {
+      "id": "F",
+      "deps": ["C", "D", "E"],
+      "action": {"type": "py", "code": "import time; time.sleep(2); result='F done'"},
+      "outputs": ["build/F.out"],
+      "resources": {"CPU": 1, "RAM": 1}
+    }
+  ]
+}

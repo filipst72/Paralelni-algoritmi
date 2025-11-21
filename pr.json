@@ -1,0 +1,34 @@
+{
+  "capacity": { "CPU": 4, "RAM": 16 },
+  "targets": ["F"],
+  "nodes": [
+    {
+      "id": "A",
+      "deps": [],
+      "action": { "type": "py", "code": "import time; time.sleep(2); result='A done'" },
+      "outputs": ["build/A.out"],
+      "resources": { "CPU": 5, "RAM": 2 }
+    },
+    {
+      "id": "C",
+      "deps": ["A"],
+      "action": { "type": "py", "code": "import time; time.sleep(10); result='C done'" },
+      "outputs": ["build/C.out"],
+      "resources": { "CPU": 2, "RAM": 2 }
+    },
+    {
+      "id": "D",
+      "deps": ["A"],
+      "action": { "type": "py", "code": "import time; time.sleep(10); result='D done'" },
+      "outputs": ["build/D.out"],
+      "resources": { "CPU": 2, "RAM": 3 }
+    },
+    {
+      "id": "F",
+      "deps": ["C", "D"],
+      "action": { "type": "py", "code": "import time; time.sleep(2); result='F done'" },
+      "outputs": ["build/F.out"],
+      "resources": { "CPU": 1, "RAM": 1 }
+    }
+  ]
+}
